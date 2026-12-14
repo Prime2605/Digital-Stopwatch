@@ -1,42 +1,21 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# Digital Stopwatch
 
-# Tiny Tapeout Verilog Project Template
+A Tiny Tapeout Verilog project implementing a 10 ms resolution digital stopwatch. The Week 1 milestone provides start/pause, clear, and a 16-bit elapsed-centisecond output using a 10 MHz input clock.
 
-- [Read the documentation for project](docs/info.md)
+## Week 1: Basic stopwatch
 
-## What is Tiny Tapeout?
+- **What I built:** 16-bit elapsed-centisecond counter, 10 ms timebase, start/pause and clear controls.
+- **How to run it:** GitHub Actions runs the Cocotb test suite and the Tiny Tapeout GDS flow. For local simulation, use `cd test && make -B` in the template environment.
+- **Results:** Expected behavior and test coverage are documented in [docs/week1.md](docs/week1.md). Add the Actions run link after verification.
+- **Pinout and operation:** See [docs/info.md](docs/info.md).
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+## Planned features
 
-To learn more and get started, visit https://tinytapeout.com.
+- Lap-time recording and retrieval.
+- Configurable countdown timer.
+- Reaction-time game with false-start detection.
+- Personal-best reaction-time tracking.
 
-## Set up your Verilog project
+## Tools
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
-
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
-
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+Verilog, Cocotb, Icarus Verilog, Tiny Tapeout, SKY130 and GitHub Actions.
