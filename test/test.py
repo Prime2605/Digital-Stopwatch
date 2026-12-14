@@ -1,3 +1,6 @@
+import cocotb
+from cocotb.clock import Clock
+from cocotb.triggers import Timer, ClockCycles
 
 @cocotb.test()
 async def test_10ms_timebase(dut):
