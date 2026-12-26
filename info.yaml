@@ -1,47 +1,37 @@
-# Tiny Tapeout project information
 project:
-  title:        "Digital Stopwatch"
-  author:       "Prime2605"
-  discord:      ""
-  description:  "A 10 ms resolution digital stopwatch with start, pause and clear controls."
-  language:     "Verilog"
-  clock_hz:     10000000
-
+  title: "Digital Stopwatch with Lap Memory"
+  author: "Prime2605"
+  description: "10 ms stopwatch with eight-entry lap capture, selection and overflow status."
+  language: "Verilog"
+  clock_hz: 10000000
   tiles: "1x1"
   top_module: "tt_um_prime2605_digital_stopwatch"
-
   source_files:
     - "project.v"
 
 pinout:
-  # Inputs
-  ui[0]: "START_STOP - rising edge toggles run/pause"
-  ui[1]: "CLEAR - synchronous active-high elapsed-time clear"
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
-
-  # Outputs: low byte of elapsed centiseconds
-  uo[0]: "TIME_CS_0"
-  uo[1]: "TIME_CS_1"
-  uo[2]: "TIME_CS_2"
-  uo[3]: "TIME_CS_3"
-  uo[4]: "TIME_CS_4"
-  uo[5]: "TIME_CS_5"
-  uo[6]: "TIME_CS_6"
-  uo[7]: "TIME_CS_7"
-
-  # Bidirectional pins driven as outputs: high byte of elapsed centiseconds
-  uio[0]: "TIME_CS_8"
-  uio[1]: "TIME_CS_9"
-  uio[2]: "TIME_CS_10"
-  uio[3]: "TIME_CS_11"
-  uio[4]: "TIME_CS_12"
-  uio[5]: "TIME_CS_13"
-  uio[6]: "TIME_CS_14"
-  uio[7]: "TIME_CS_15"
-
+  ui[0]: "START_STOP"
+  ui[1]: "CLEAR_STOPWATCH_AND_LAPS"
+  ui[2]: "CAPTURE_LAP"
+  ui[3]: "LAP_SELECT_0"
+  ui[4]: "LAP_SELECT_1"
+  ui[5]: "LAP_SELECT_2"
+  ui[6]: "DISPLAY_SELECT_LIVE_OR_LAP"
+  ui[7]: "STATUS_VIEW"
+  uo[0]: "TIME_LOW_0_OR_OVERFLOW"
+  uo[1]: "TIME_LOW_1"
+  uo[2]: "TIME_LOW_2"
+  uo[3]: "TIME_LOW_3"
+  uo[4]: "TIME_LOW_4"
+  uo[5]: "TIME_LOW_5"
+  uo[6]: "TIME_LOW_6"
+  uo[7]: "TIME_LOW_7"
+  uio[0]: "TIME_HIGH_0_OR_LAP_COUNT_0"
+  uio[1]: "TIME_HIGH_1_OR_LAP_COUNT_1"
+  uio[2]: "TIME_HIGH_2_OR_LAP_COUNT_2"
+  uio[3]: "TIME_HIGH_3_OR_LAP_COUNT_3"
+  uio[4]: "TIME_HIGH_4"
+  uio[5]: "TIME_HIGH_5"
+  uio[6]: "TIME_HIGH_6"
+  uio[7]: "TIME_HIGH_7"
 yaml_version: 6
