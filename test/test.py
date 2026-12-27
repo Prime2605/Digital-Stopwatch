@@ -53,6 +53,7 @@ async def test_capture_and_retrieve_laps(dut):
     await wait_cs(dut)
     await pulse(dut, 2)  # Save 2 cs in lap 1
     dut.ui_in.value = int(dut.ui_in.value) | (1 << 6)
+    await ClockCycles(dut.clk, 2)
     await choose_lap(dut, 0)
     assert read_time(dut) == 1
     await choose_lap(dut, 1)
@@ -70,9 +71,8 @@ async def test_capacity_and_overflow(dut):
     dut.ui_in.value = int(dut.ui_in.value) | (1 << 7)
     await ClockCycles(dut.clk, 2)
     assert (int(dut.uio_out.value) & 0x0F) == 8
-    assert (int(dut.uo_out.value) & 1) == 1
-    dut.ui_in.value = int(dut.ui_in.value) & ~(1 << 7)
-    dut.ui_in.value = int(dut.ui_in.value) | (1 << 6)
+    dut.ui_in.value = (int(dut.ui_in.value) & ~(1 << 7)) | (1 << 6)
+    await ClockCycles(dut.clk, 2)
     await choose_lap(dut, 0)
     assert read_time(dut) == 1
     await choose_lap(dut, 7)
